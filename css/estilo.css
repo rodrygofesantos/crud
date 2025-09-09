@@ -1,0 +1,112 @@
+/* ====== Reset e Variáveis ====== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root{
+    --bg:#f4f6f8;
+    --sidebar:#1f2937;
+    --sidebar-text:#cbd5e1;
+    --sidebar-active:#111827;
+    --card:#ffffff;
+    --text:#111827;
+    --muted:#6b7280;
+    --border:#e5e7eb;
+    --primary:#0d6efd;
+    --primary-700:#0b5ed7;
+    --success:#16a34a;
+    --danger:#dc2626;
+    --warning:#d97706;
+    --info:#0ea5e9;
+}
+
+html, body { height: 100%; }
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans";
+    background: var(--bg); color: var(--text);
+}
+
+/* ====== Layout ====== */
+.layout { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+.sidebar {
+    background: var(--sidebar);
+    color: var(--sidebar-text);
+    padding: 20px 16px;
+}
+.sidebar .brand { color:#fff; font-weight:700; font-size: 1.1rem; margin-bottom: 16px; }
+.nav { list-style: none; }
+.nav li a{
+    display: flex; align-items: center; gap: 10px;
+    color: var(--sidebar-text); text-decoration: none;
+    padding: 10px 12px; border-radius: 8px; transition: .15s;
+}
+.nav li a:hover{ background: rgba(255,255,255,.06); color:#fff; }
+.nav li a.active{ background: var(--sidebar-active); color:#fff; }
+
+.main { padding: 24px; }
+.topbar { display:flex; justify-content: space-between; align-items:center; margin-bottom: 20px; }
+.topbar .title { font-size: 1.5rem; font-weight: 700; }
+.topbar .user { display:flex; align-items:center; gap:12px; color: var(--muted); }
+
+/* ====== Badges ====== */
+.badges{ display:flex; gap:10px; flex-wrap:wrap; margin:10px 0 18px; }
+.badge{
+    display:inline-flex; align-items:center; gap:8px;
+    background:#eef2ff; color:#3730a3; padding:8px 12px; border-radius:999px;
+    border:1px solid #e0e7ff; font-weight:600; font-size:.9rem;
+}
+.badge.green{ background:#ecfdf5; color:#065f46; border-color:#d1fae5; }
+.badge.red{ background:#fef2f2; color:#991b1b; border-color:#fee2e2; }
+.badge.blue{ background:#eff6ff; color:#1e40af; border-color:#dbeafe; }
+
+/* ====== Card ====== */
+.card{
+    background: var(--card); border:1px solid var(--border); border-radius: 12px;
+    box-shadow: 0 1px 8px rgba(0,0,0,.04);
+}
+.card-header{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 14px 16px; border-bottom:1px solid var(--border);
+}
+.card-title{ font-weight:800; letter-spacing:.2px; }
+.card-body{ padding: 16px; }
+
+/* ====== Form ====== */
+.form-row{ display:flex; gap:12px; flex-wrap: wrap; margin-bottom: 12px; }
+label{ font-size:.9rem; color: var(--muted); margin-bottom: 6px; display:block; }
+.input, .select{
+    width: 280px; background:#fff; border:1px solid var(--border); border-radius:10px;
+    padding:10px 12px; outline:none;
+}
+.input:focus, .select:focus{ border-color: var(--primary); }
+
+/* ====== Botões ====== */
+.btn{
+    display:inline-flex; align-items:center; gap:8px; cursor:pointer;
+    border-radius:10px; border:1px solid var(--primary); padding:10px 14px;
+    background: var(--primary); color:#fff; text-decoration:none; font-weight:600;
+}
+.btn:hover{ background: var(--primary-700); border-color: var(--primary-700); }
+.btn-outline{
+    background:#fff; color: var(--primary); border-color: var(--primary);
+}
+.btn-outline:hover{ background:#f3f6ff; }
+.btn-danger{ background: var(--danger); border-color: var(--danger); }
+.btn-danger:hover{ filter:brightness(.95); }
+
+/* ====== Tabela ====== */
+.table{ width:100%; border-collapse: collapse; }
+.table th, .table td{ padding: 12px 10px; border-bottom:1px solid var(--border); text-align:left; }
+.table thead th{
+    background:#0f3a63; color:#fff; position: sticky; top:0;
+}
+.table tr:hover td{ background:#f9fafb; }
+.table .actions{ display:flex; gap:8px; }
+
+/* ====== Avisos ====== */
+.alert{ padding:10px 12px; border-radius: 10px; margin: 10px 0; font-weight:600; }
+.alert.ok{ background:#ecfdf5; border:1px solid #d1fae5; color:#065f46; }
+.alert.err{ background:#fef2f2; border:1px solid #fee2e2; color:#991b1b; }
+
+/* ====== Responsivo ====== */
+@media (max-width: 960px){
+    .layout{ grid-template-columns: 1fr; }
+    .sidebar{ position: sticky; top:0; z-index:2; border-bottom:1px solid rgba(255,255,255,.08); }
+}
