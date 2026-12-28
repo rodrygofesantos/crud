@@ -49,8 +49,8 @@ crud/
 2. Crie o banco de dados no MySQL:
 
    ```sql
-   CREATE DATABASE ua10 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-   USE ua10;
+   CREATE DATABASE crud2 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   USE crud2;
    CREATE TABLE aluno (
      matricula VARCHAR(20) PRIMARY KEY,
      nome      VARCHAR(120) NOT NULL,
@@ -65,7 +65,7 @@ crud/
    $servername = "localhost";
    $username   = "root";
    $password   = "";
-   $dbname     = "ua10";
+   $dbname     = "crud2";
 
    $conn = new mysqli($servername, $username, $password, $dbname);
    if ($conn->connect_error) {
@@ -95,4 +95,10 @@ Após cada operação, o usuário é redirecionado ao `index.php` com mensagem d
 - Implementar paginação na listagem de alunos.  
 - Criar sistema de login e permissões.  
 - Adicionar status de “ativo/desativado” em vez de exclusão permanente.  
-- Melhorar mensagens de feedback com sessões (flash messages).  
+- Melhorar mensagens de feedback com sessões (flash messages).
+
+---
+
+### Continue na trilha
+
+Este repositório faz parte da trilha **Desenvolvimento Web**. Próximo passo: [aula_model](https://github.com/rodrygofesantos/aula_model). Veja todas as trilhas no [perfil do Prof. Rodrigo Fernandes dos Santos](https://github.com/rodrygofesantos).
